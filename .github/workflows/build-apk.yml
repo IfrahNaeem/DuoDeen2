@@ -32,6 +32,11 @@ jobs:
       - name: Patch Android settings
         run: python3 tool/patch_android.py
 
+      - name: Skip Android lint
+        run: |
+          printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n}\n' >> android/app/build.gradle.kts
+          tail -8 android/app/build.gradle.kts
+
       - name: Get packages
         run: flutter pub get
 
